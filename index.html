@@ -75,10 +75,35 @@ footer{padding:48px 24px 90px;color:#8a947a;font-size:14px}
 .pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;cursor:zoom-in}
 .ph{aspect-ratio:4/5;display:grid;place-items:center;background:#eef2de;color:#8a947a;padding:20px}
 .cap{position:absolute;left:0;right:0;bottom:17px;font-size:14px;color:#7c866d;letter-spacing:.12em}
-.ar{width:44px;height:44px;border-radius:50%;border:1px solid var(--g);background:#fff;font-size:22px;color:var(--ink);cursor:pointer;margin:28px 10px 0}
+.ar{position:absolute;top:50%;translate:0 -50%;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--g);background:rgba(255,253,246,.95);font-size:22px;color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(70,80,40,.2)}.ar.l{left:-20px}.ar.r{right:-20px}
+
+#env{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#e9e7d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' seed='3' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fffbee' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='45' elevation='72'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E");background-blend-mode:multiply;transition:opacity .6s;overflow:hidden}
+#env.done{opacity:0;pointer-events:none}
+.et{font:500 18px 'Noto Sans KR',sans-serif;letter-spacing:.12em;margin-bottom:34px;transition:opacity .4s}
+.ew{border:0;background:none;padding:0;width:min(78vw,340px);cursor:pointer}
+.ez{display:block;position:relative;width:100%;aspect-ratio:430/294;transform-origin:50% -26%;transition:transform 1.5s cubic-bezier(.65,0,.35,1)}
+.ez img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(60,60,30,.25))}
+.ec{transition:opacity .5s}
+.eo{position:absolute;left:0;bottom:0;opacity:0;transition:opacity .5s .1s;pointer-events:none}
+.seal{position:absolute;left:53.6%;top:66%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 2px 6px rgba(60,70,40,.35);animation:bt 1.8s ease-in-out infinite;transition:opacity .3s}
+@keyframes bt{50%{scale:1.14}}
+.eh{margin-top:34px;font-size:14px;color:#7c866d;transition:opacity .4s}
+#env.open .ec,#env.open .seal,#env.open .eh,#env.open .et{opacity:0}
+#env.open .eo{opacity:1}
+#env.open .ez{transform:scale(9);transition-delay:.7s}
+@media (prefers-reduced-motion:reduce){#env,.ez,.ec,.eo{transition:none!important}.seal{animation:none}}
+.mp{margin:18px 0 6px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--ln);box-shadow:0 4px 14px rgba(70,80,40,.12)}
+.mp iframe{width:100%;height:100%;border:0;display:block}
+.mn{font-size:12px;color:#8a947a}.mn a{color:var(--gd)}
 </style>
 </head>
 <body>
+<div id="env" role="dialog" aria-label="청첩장 열기">
+  <p class="et" id="et"></p>
+  <button class="ew" id="eb" aria-label="청첩장 열기"><span class="ez"><img class="ec" src="img/env-closed.webp" alt=""><img class="eo" src="img/env-open.webp" alt=""><span class="seal">♡</span></span></button>
+  <p class="eh">봉투를 눌러 열어보세요</p>
+</div>
+<noscript><style>#env{display:none}</style></noscript>
 <main>
 <section class="hero">
   <div class="wk" id="wk" aria-hidden="true"></div>
@@ -116,14 +141,16 @@ footer{padding:48px 24px 90px;color:#8a947a;font-size:14px}
     <div class="ph" id="gph">웨딩 사진을 준비하고 있어요</div>
     <img id="gi" alt="웨딩 사진" hidden>
     <span class="cap" id="ct" hidden></span>
-  </div></div>
-  <button class="ar" id="pv" aria-label="이전 사진" hidden>‹</button><button class="ar" id="nx" aria-label="다음 사진" hidden>›</button>
+  </div>
+  <button class="ar l" id="pv" aria-label="이전 사진">‹</button><button class="ar r" id="nx" aria-label="다음 사진">›</button></div>
 </section>
 
 <section>
   <h2>오시는 길</h2>
   <p id="vn"></p>
   <p style="margin:14px 0"><a class="btn f" id="kk" target="_blank" rel="noopener">카카오맵</a><a class="btn f" id="nv2" target="_blank" rel="noopener">네이버지도</a></p>
+  <div class="mp"><iframe id="mp" title="예식장 약도" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+  <p class="mn"><a id="mo" target="_blank" rel="noopener">지도 크게 보기</a> · © OpenStreetMap contributors</p>
   <div class="tr" id="tr"></div>
 </section>
 
@@ -167,6 +194,11 @@ $('#kk').href='https://map.kakao.com/link/search/'+encodeURIComponent(C.venue);
 $('#nv2').href='https://map.naver.com/p/search/'+encodeURIComponent(C.venue);
 $('#tr').innerHTML=C.transit.map(t=>`<p><b>${E(t[0])}</b>${E(t[1])}</p>`).join('');
 
+/* 약도 (OpenStreetMap, 무료·키 불필요) */
+(function(){const[a,o]=C.map||[37.5365,126.9773];
+$('#mp').src=`https://www.openstreetmap.org/export/embed.html?bbox=${o-.005}%2C${a-.003}%2C${o+.005}%2C${a+.003}&layer=mapnik&marker=${a}%2C${o}`;
+$('#mo').href=`https://www.openstreetmap.org/?mlat=${a}&mlon=${o}#map=17/${a}/${o}`})();
+
 /* D-Day (한국시간 기준) */
 const k=new Date(Date.now()+9*36e5), t0=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate());
 const df=Math.round((Date.UTC(Y,M-1,D)-t0)/864e5);
@@ -190,7 +222,7 @@ const pad=i=>`photos/${String(i).padStart(2,'0')}.webp`;
 function show(){const u=ph[ix],t=`${ix+1} / ${ph.length}`;
  $('#gi').src=u;$('#li').src=u;$('.pol').style.rotate=(ix%2?1.2:-1.2)+'deg';$('#ct').textContent=t;$('#lc').textContent=t;
  const nx=new Image();nx.src=ph[(ix+1)%ph.length]}
-function go(n){ix=(ix+n+ph.length)%ph.length;show()}
+function go(n){if(!ph.length)return toast('사진을 준비하고 있어요');ix=(ix+n+ph.length)%ph.length;show()}
 function swipe(el){let x=0;el.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
  el.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)go(d<0?1:-1)})}
 (async()=>{
@@ -200,7 +232,7 @@ function swipe(el){let x=0;el.addEventListener('touchstart',e=>x=e.touches[0].cl
  if(!n)return;
  ph=Array.from({length:n},(_,i)=>pad(i+1));
  $('#gph').hidden=true;
- for(const id of ['gi','pv','nx','ct'])$('#'+id).hidden=false;
+ for(const id of ['gi','ct'])$('#'+id).hidden=false;
  show();
 })();
 $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);$('#lp').onclick=()=>go(-1);$('#ln').onclick=()=>go(1);
@@ -225,6 +257,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)
 /* 공유 */
 $('#sh').onclick=async()=>{const d={title:document.title,text:'엄익호 ♡ 김규리 결혼합니다',url:location.href.split('#')[0]};
  if(navigator.share){try{await navigator.share(d)}catch(e){}}else copy(d.url)};
+
+/* 봉투 열기 인트로 */
+(function(){const e=$('#env'),r=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#et').textContent=C.groom+' ♡ '+C.bride;document.body.style.overflow='hidden';
+const end=()=>{e.remove();document.body.style.overflow='';scrollTo(0,0)};
+$('#eb').onclick=()=>{if(r)return end();e.classList.add('open');setTimeout(()=>e.classList.add('done'),1800);setTimeout(end,2500)}})();
 
 /* 배경음악: 기본 OFF, 첫 방문 시 5초 안내 */
 if(C.music){const a=$('#au'),m=$('#mu');a.src=C.music;m.style.display='block';
