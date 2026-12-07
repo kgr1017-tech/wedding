@@ -63,7 +63,7 @@ footer{padding:48px 24px 90px;color:#8a947a;font-size:14px}
 #mu{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1px solid var(--g);background:#fff;font-size:20px;z-index:40;display:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 
-.stage{position:relative;margin:26px 3% 92px}
+.stage{position:relative;margin:26px 3% 120px}
 .pf{width:78%;margin:auto;aspect-ratio:3/4;background:#fff;padding:10px;box-shadow:0 6px 20px rgba(70,80,40,.18);rotate:-1.5deg}
 .pf img{width:100%;height:100%;object-fit:cover;display:none}
 .pfp{height:100%;display:grid;place-items:center;background:#eef2de;color:#8a947a;font-size:14px;line-height:1.6;text-align:center}
@@ -77,32 +77,62 @@ footer{padding:48px 24px 90px;color:#8a947a;font-size:14px}
 .cap{position:absolute;left:0;right:0;bottom:17px;font-size:14px;color:#7c866d;letter-spacing:.12em}
 .ar{position:absolute;top:50%;translate:0 -50%;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--g);background:rgba(255,253,246,.95);font-size:22px;color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(70,80,40,.2)}.ar.l{left:-20px}.ar.r{right:-20px}
 
-#env{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#e9e7d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' seed='3' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fffbee' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='45' elevation='72'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E");background-blend-mode:multiply;transition:opacity .6s;overflow:hidden}
+#env{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ece9d8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' seed='3' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fffbee' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='45' elevation='72'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E");background-blend-mode:multiply;transition:opacity .6s;overflow:hidden}
 #env.done{opacity:0;pointer-events:none}
-.et{font:500 18px 'Noto Sans KR',sans-serif;letter-spacing:.12em;margin-bottom:34px;transition:opacity .4s}
-.ew{border:0;background:none;padding:0;width:min(78vw,340px);cursor:pointer}
-.ez{display:block;position:relative;width:100%;aspect-ratio:430/294;transform-origin:50% -26%;transition:transform 1.5s cubic-bezier(.65,0,.35,1)}
-.ez img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(60,60,30,.25))}
-.ec{transition:opacity .5s}
-.eo{position:absolute;left:0;bottom:0;opacity:0;transition:opacity .5s .1s;pointer-events:none}
-.seal{position:absolute;left:53.6%;top:66%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 2px 6px rgba(60,70,40,.35);animation:bt 1.8s ease-in-out infinite;transition:opacity .3s}
+.et{font:500 17px 'Noto Sans KR',sans-serif;letter-spacing:.12em;margin-bottom:64px;transition:opacity .4s}
+.ew{--w:min(84vw,360px);border:0;background:none;padding:0;width:var(--w);font:300 calc(var(--w)/340*13) 'Noto Sans KR',sans-serif;color:#454a38;cursor:pointer;margin-top:60px}
+.ez{display:block;position:relative;width:100%;aspect-ratio:3/2;transform-origin:50% 4%;transition:transform 1.2s cubic-bezier(.65,0,.35,1)}
+.ez>*{position:absolute;display:block}
+.eb{inset:0;background:#e1decb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' seed='3' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fffbee' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='45' elevation='72'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E");background-blend-mode:multiply;box-shadow:0 16px 30px rgba(60,60,30,.25)}
+.cd{left:6%;right:6%;top:9%;height:80%;z-index:2;transition:transform .9s cubic-bezier(.3,.7,.3,1)}
+.cbg{position:absolute;inset:0;background:#fffdf3;filter:url(#rough);box-shadow:0 1px 6px rgba(60,60,30,.3)}
+.cc{position:absolute;inset:0;text-align:center;padding-top:1.2em;line-height:1.5;color:#2f3327}
+.cc>span{display:block}.cc .a{font-size:.8em;color:#6c7560}
+.cc .b{font:500 2em/1.25 'Noto Sans KR',sans-serif;margin:.4em 0;letter-spacing:.04em}
+.cc .c{font-size:.95em;letter-spacing:.1em}
+.fl,.fr,.fb{inset:0;z-index:3;background:#e4e1cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' seed='3' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fffbee' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='45' elevation='72'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E");background-blend-mode:multiply}
+.fl{clip-path:polygon(0 0,50% 56%,0 100%)}
+.fr{clip-path:polygon(100% 0,50% 56%,100% 100%);background-color:#dedbc5}
+.fb{clip-path:polygon(0 100%,50% 48%,100% 100%);background-color:#ebe8d6}
+.ft{left:7%;right:7%;bottom:7%;z-index:4;display:flex!important;justify-content:space-between;font-size:.85em;line-height:1.55;text-align:left}
+.ft span:last-child{text-align:right}
+.flap{left:0;right:0;top:0;height:56%;z-index:5;clip-path:polygon(0 0,100% 0,50% 100%);background:#ece7cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' seed='3' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fffbee' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='45' elevation='72'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E");background-blend-mode:multiply;transform-origin:50% 0}
+@keyframes fl{0%{transform:scaleY(1);z-index:5}49%{transform:scaleY(.02);z-index:5;background-color:#ece7cc}50%{transform:scaleY(-.02);z-index:1;background-color:#f6f2dc}100%{transform:scaleY(-1);z-index:1;background-color:#f6f2dc}}
+.seal{left:50%;top:56%;translate:-50% -50%;width:12%;aspect-ratio:1;border-radius:50%;background:var(--g);color:#fff;place-items:center;font-size:1.5em;z-index:6;box-shadow:0 2px 6px rgba(60,70,40,.4);animation:bt 1.8s ease-in-out infinite;transition:opacity .3s;display:grid!important}
 @keyframes bt{50%{scale:1.14}}
-.eh{margin-top:34px;font-size:14px;color:#7c866d;transition:opacity .4s}
-#env.open .ec,#env.open .seal,#env.open .eh,#env.open .et{opacity:0}
-#env.open .eo{opacity:1}
-#env.open .ez{transform:scale(9);transition-delay:.7s}
-@media (prefers-reduced-motion:reduce){#env,.ez,.ec,.eo{transition:none!important}.seal{animation:none}}
+.eh{margin-top:40px;font-size:14px;color:#7c866d;transition:opacity .4s}
+#env.open .seal,#env.open .eh,#env.open .et{opacity:0}
+#env.open .flap{animation:fl .8s forwards}
+#env.open .cd{transform:translateY(-56%);transition-delay:.55s}
+#env.open .ez{transform:scale(7);transition-delay:1.5s}
+@media (prefers-reduced-motion:reduce){#env,.ez,.cd{transition:none!important}.seal{animation:none}}
 .mp{margin:18px 0 6px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--ln);box-shadow:0 4px 14px rgba(70,80,40,.12)}
 .mp iframe{width:100%;height:100%;border:0;display:block}
 .mn{font-size:12px;color:#8a947a}.mn a{color:var(--gd)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4"/></filter></svg>
 <div id="env" role="dialog" aria-label="청첩장 열기">
   <p class="et" id="et"></p>
-  <button class="ew" id="eb" aria-label="청첩장 열기"><span class="ez"><img class="ec" src="img/env-closed.webp" alt=""><img class="eo" src="img/env-open.webp" alt=""><span class="seal">♡</span></span></button>
+  <button class="ew" id="eb" aria-label="청첩장 열기"><span class="ez">
+    <span class="eb"></span>
+    <span class="cd"><span class="cbg"></span><span class="cc"><span class="a">저희의 시작을 함께해 주세요</span><span class="b">우리,<br>결혼합니다</span><span class="c" id="cn"></span></span></span>
+    <span class="fl"></span><span class="fr"></span><span class="fb"></span>
+    <span class="ft"><span id="fv"></span><span id="fd"></span></span>
+    <span class="flap"></span><span class="seal">♡</span>
+  </span></button>
   <p class="eh">봉투를 눌러 열어보세요</p>
 </div>
+<script>
+(function(){var e=document.getElementById('env'),b=document.getElementById('eb');if(!e||!b)return;
+document.body.style.overflow='hidden';
+function end(){e.remove();document.body.style.overflow='';window.scrollTo(0,0)}
+b.addEventListener('click',function(){
+ if(e.classList.contains('open')||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return end();
+ e.classList.add('open');setTimeout(function(){e.classList.add('done')},2500);setTimeout(end,3200)});
+})();
+</script>
 <noscript><style>#env{display:none}</style></noscript>
 <main>
 <section class="hero">
@@ -115,8 +145,8 @@ footer{padding:48px 24px 90px;color:#8a947a;font-size:14px}
     <img class="sk" style="right:3%;top:-6%;width:10%;--r:8deg" src="img/s-flower2.webp" alt="">
     <img class="sk" style="right:-4%;bottom:5%;width:31%;--r:6deg" src="img/s-bouquet.webp" alt="">
     <img class="sk" style="left:-5%;bottom:-4%;width:32%;--r:-6deg" src="img/s-cart.webp" alt="">
-    <img class="sk" style="left:25%;bottom:-9%;width:19%;--r:-3deg" src="img/s-groom.webp" alt="">
-    <img class="sk" style="right:25%;bottom:-8%;width:25%;--r:3deg" src="img/s-bride.webp" alt="">
+    <img class="sk" style="left:19%;bottom:-11%;width:23%;--r:-4deg;z-index:2" src="img/s-groom.webp" alt="">
+    <img class="sk" style="right:19%;bottom:-10%;width:28%;--r:4deg;z-index:2" src="img/s-bride.webp" alt="">
   </div>
   <p class="pen n"><span id="gn"></span><i>♡</i><span id="bn2"></span></p>
   <p class="dt" id="dt"></p>
@@ -149,8 +179,8 @@ footer{padding:48px 24px 90px;color:#8a947a;font-size:14px}
   <h2>오시는 길</h2>
   <p id="vn"></p>
   <p style="margin:14px 0"><a class="btn f" id="kk" target="_blank" rel="noopener">카카오맵</a><a class="btn f" id="nv2" target="_blank" rel="noopener">네이버지도</a></p>
-  <div class="mp"><iframe id="mp" title="예식장 약도" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
-  <p class="mn"><a id="mo" target="_blank" rel="noopener">지도 크게 보기</a> · © OpenStreetMap contributors</p>
+  <div class="mp" id="mp"></div>
+  <p class="mn"><a id="mo" target="_blank" rel="noopener">지도 크게 보기</a> · <span id="mc"></span></p>
   <div class="tr" id="tr"></div>
 </section>
 
@@ -175,6 +205,7 @@ footer{padding:48px 24px 90px;color:#8a947a;font-size:14px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
+if(!window.CFG){const t=document.getElementById('et');if(t)t.textContent='config.js 파일에 오류가 있어요 (쉼표·따옴표를 확인해 주세요)';throw new Error('config.js 오류')}
 const C=window.CFG,$=s=>document.querySelector(s);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const [Y,M,D]=C.date, DOW='일월화수목금토';
@@ -194,10 +225,16 @@ $('#kk').href='https://map.kakao.com/link/search/'+encodeURIComponent(C.venue);
 $('#nv2').href='https://map.naver.com/p/search/'+encodeURIComponent(C.venue);
 $('#tr').innerHTML=C.transit.map(t=>`<p><b>${E(t[0])}</b>${E(t[1])}</p>`).join('');
 
-/* 약도 (OpenStreetMap, 무료·키 불필요) */
-(function(){const[a,o]=C.map||[37.5365,126.9773];
-$('#mp').src=`https://www.openstreetmap.org/export/embed.html?bbox=${o-.005}%2C${a-.003}%2C${o+.005}%2C${a+.003}&layer=mapnik&marker=${a}%2C${o}`;
-$('#mo').href=`https://www.openstreetmap.org/?mlat=${a}&mlon=${o}#map=17/${a}/${o}`})();
+/* 약도: 카카오맵(키 입력 시) 또는 OpenStreetMap(기본) */
+(function(){const[a,o]=C.map||[37.5365,126.9773],box=$('#mp');
+const osm=()=>{const f=document.createElement('iframe');f.title='예식장 약도';f.loading='lazy';f.referrerPolicy='no-referrer';
+f.src=`https://www.openstreetmap.org/export/embed.html?bbox=${o-.005}%2C${a-.003}%2C${o+.005}%2C${a+.003}&layer=mapnik&marker=${a}%2C${o}`;
+box.replaceChildren(f);$('#mo').href=`https://www.openstreetmap.org/?mlat=${a}&mlon=${o}#map=17/${a}/${o}`;$('#mc').textContent='© OpenStreetMap contributors'};
+if(!C.KAKAO_KEY)return osm();
+$('#mo').href=`https://map.kakao.com/link/map/${encodeURIComponent(C.venue)},${a},${o}`;$('#mc').textContent='지도: 카카오맵';
+const sc=document.createElement('script');sc.src='https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey='+encodeURIComponent(C.KAKAO_KEY);
+sc.onload=()=>kakao.maps.load(()=>{const p=new kakao.maps.LatLng(a,o),m=new kakao.maps.Map(box,{center:p,level:3});new kakao.maps.Marker({position:p,map:m})});
+sc.onerror=osm;document.head.append(sc)})();
 
 /* D-Day (한국시간 기준) */
 const k=new Date(Date.now()+9*36e5), t0=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate());
@@ -242,7 +279,7 @@ swipe($('#vw'));swipe($('#lb'));
 addEventListener('keydown',e=>{if(!ph.length)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);if(e.key==='Escape')$('#lb').classList.remove('on')});
 
 /* 연락처·계좌 */
-const sb=C.SUPABASE_URL&&C.SUPABASE_KEY?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY):null;
+const sb=C.SUPABASE_URL&&C.SUPABASE_KEY&&window.supabase?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY):null;
 (async()=>{
  let ppl=C.people;
  if(sb){try{const{data,error}=await sb.from('people').select('*').order('sort');if(!error&&data&&data.length)ppl=data}catch(e){}}
@@ -258,11 +295,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)
 $('#sh').onclick=async()=>{const d={title:document.title,text:'엄익호 ♡ 김규리 결혼합니다',url:location.href.split('#')[0]};
  if(navigator.share){try{await navigator.share(d)}catch(e){}}else copy(d.url)};
 
-/* 봉투 열기 인트로 */
-(function(){const e=$('#env'),r=matchMedia('(prefers-reduced-motion:reduce)').matches;
-$('#et').textContent=C.groom+' ♡ '+C.bride;document.body.style.overflow='hidden';
-const end=()=>{e.remove();document.body.style.overflow='';scrollTo(0,0)};
-$('#eb').onclick=()=>{if(r)return end();e.classList.add('open');setTimeout(()=>e.classList.add('done'),1800);setTimeout(end,2500)}})();
+/* 봉투 안 글자 채우기 (봉투 열기 동작은 위쪽 별도 스크립트) */
+(function(){$('#et').textContent=C.groom+' ♡ '+C.bride;$('#cn').textContent=C.groom+' ♡ '+C.bride;
+$('#fv').innerHTML=E(C.venue)+'<br>'+E(C.hall);$('#fd').innerHTML=`${Y}. ${M}. ${D} (${dow})<br>${E(C.time)}`})();
 
 /* 배경음악: 기본 OFF, 첫 방문 시 5초 안내 */
 if(C.music){const a=$('#au'),m=$('#mu');a.src=C.music;m.style.display='block';
