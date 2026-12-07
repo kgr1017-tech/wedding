@@ -140,7 +140,7 @@ b.addEventListener('click',function(){
   <p class="sm">✿ 저희의 시작을 함께해 주세요 ✿</p>
   <h1 class="pen t">우리,<br>결혼합니다</h1>
   <div class="stage">
-    <div class="pf"><div class="pfp" id="hpp">웨딩 사진을 넣어주세요<br><small>photos/main.webp</small></div><img id="hp" alt="신랑 신부 메인 사진"></div>
+    <div class="pf"><div class="pfp" id="hpp">웨딩 사진을 넣어주세요<br><small>photos/main.jpg 또는 .webp</small></div><img id="hp" alt="신랑 신부 메인 사진"></div>
     <img class="sk" style="left:-3%;top:-5%;width:20%;--r:-10deg" src="img/s-flower1.webp" alt="">
     <img class="sk" style="right:3%;top:-6%;width:10%;--r:8deg" src="img/s-flower2.webp" alt="">
     <img class="sk" style="right:-4%;bottom:5%;width:31%;--r:6deg" src="img/s-bouquet.webp" alt="">
@@ -255,7 +255,7 @@ $('#wk').innerHTML=h})();
 /* 갤러리: photos/01.webp, 02.webp ... 개수 자동 계산 */
 let ph=[],ix=0;
 const probe=u=>new Promise(r=>{const m=new Image();m.onload=()=>r(1);m.onerror=()=>r(0);m.src=u});
-const pad=i=>`photos/${String(i).padStart(2,'0')}.webp`;
+const find=async b=>{for(const x of ['webp','jpg','jpeg','png']){if(await probe(`${b}.${x}`))return `${b}.${x}`}return null};
 function show(){const u=ph[ix],t=`${ix+1} / ${ph.length}`;
  $('#gi').src=u;$('#li').src=u;$('.pol').style.rotate=(ix%2?1.2:-1.2)+'deg';$('#ct').textContent=t;$('#lc').textContent=t;
  const nx=new Image();nx.src=ph[(ix+1)%ph.length]}
@@ -263,11 +263,11 @@ function go(n){if(!ph.length)return toast('사진을 준비하고 있어요');ix
 function swipe(el){let x=0;el.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
  el.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)go(d<0?1:-1)})}
 (async()=>{
- if(await probe('photos/main.webp')){$('#hp').src='photos/main.webp';$('#hp').style.display='block';$('#hpp').hidden=true}
- const r=await Promise.all(Array.from({length:60},(_,i)=>probe(pad(i+1))));
- const n=r.indexOf(0)<0?60:r.indexOf(0);
+ const mu=await find('photos/main');if(mu){$('#hp').src=mu;$('#hp').style.display='block';$('#hpp').hidden=true}
+ const r=await Promise.all(Array.from({length:60},(_,i)=>find('photos/'+String(i+1).padStart(2,'0'))));
+ const n=r.indexOf(null)<0?60:r.indexOf(null);
  if(!n)return;
- ph=Array.from({length:n},(_,i)=>pad(i+1));
+ ph=r.slice(0,n);
  $('#gph').hidden=true;
  for(const id of ['gi','ct'])$('#'+id).hidden=false;
  show();
