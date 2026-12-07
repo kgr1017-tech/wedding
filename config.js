@@ -35,10 +35,10 @@ KAKAO_KEY: "aec8707d1f32e67756f31fc8a674c215",
   // Supabase를 연결하기 전에 보이는 샘플(가짜) 정보
   people: [
     { side: "groom", role: "신랑", name: "엄익호", phone: "010-0000-0000", bank: "국민은행", account: "000000-00-000000", holder: "엄익호" },
-    { side: "groom", role: "신랑 아버지", name: "엄진섭", phone: "010-0000-0001", bank: "", account: "", holder: "" },
-    { side: "groom", role: "신랑 어머니", name: "고춘자", phone: "010-0000-0002", bank: "", account: "", holder: "" },
+    { side: "groom", role: "신랑 아버지", name: "엄진섭", phone: "010-0000-0001", bank: "농협은행", account: "000-0000-0000-00", holder: "엄진섭" },
+    { side: "groom", role: "신랑 어머니", name: "고춘자", phone: "010-0000-0002", bank: "우리은행", account: "0000-000-000000", holder: "고춘자" },
     { side: "bride", role: "신부", name: "김규리", phone: "010-0000-0003", bank: "신한은행", account: "000-000-000000", holder: "김규리" },
-    { side: "bride", role: "신부 아버지", name: "김주언", phone: "010-0000-0004", bank: "", account: "", holder: "" },
-    { side: "bride", role: "신부 어머니", name: "김혜경", phone: "010-0000-0005", bank: "", account: "", holder: "" }
+    { side: "bride", role: "신부 아버지", name: "김주언", phone: "010-0000-0004", bank: "하나은행", account: "000-000000-00000", holder: "김주언" },
+    { side: "bride", role: "신부 어머니", name: "김혜경", phone: "010-0000-0005", bank: "카카오뱅크", account: "0000-00-0000000", holder: "김혜경" }
   ]
 };
