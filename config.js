@@ -3,6 +3,8 @@ window.CFG = {
   // Supabase 연결 정보 (가이드 3단계에서 복사해 붙여넣기). 비워두면 샘플 연락처로 동작합니다.
   SUPABASE_URL: "https://dfywseeovbjtgfaporur.supabase.co",
   SUPABASE_KEY: "",   // 반드시 anon(또는 publishable) 키만! service_role/secret 키 금지
+FONT: "Gowun Dodum",
+TITLE_FONT: "",
 KAKAO_KEY: "aec8707d1f32e67756f31fc8a674c215",
 
   groom: "엄익호", bride: "김규리",
