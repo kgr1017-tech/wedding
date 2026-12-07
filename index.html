@@ -6,7 +6,7 @@
 <title>엄익호 ♡ 김규리 결혼합니다</title>
 <meta property="og:title" content="엄익호 ♡ 김규리 결혼합니다">
 <meta property="og:description" content="2027.5.15 (토) 오전 11시 20분 · 로얄파크 컨벤션">
-<meta property="og:image" content="img/main.jpg">
+<meta property="og:image" content="photos/main.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 @font-face{
@@ -453,8 +453,8 @@ function gmove(n){if(!gp.length)return toast('사진을 준비하고 있어요')
 function swipe(el,fn){let x=0;el.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
  el.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)fn(d<0?1:-1)})}
 (async()=>{
- const mu=await probe('img/main.jpg')?'img/main.jpg':null;
- const r=await Promise.all(Array.from({length:60},(_,i)=>find('img/'+String(i+1).padStart(2,'0'))));
+ const mu=await probe('photos/main.jpg')?'photos/main.jpg':null;
+ const r=await Promise.all(Array.from({length:60},(_,i)=>find('photos/'+String(i+1).padStart(2,'0'))));
  const n=r.indexOf(null);ph=n<0?r:r.slice(0,n);
  const hero=mu;
  if(hero){$('#hp').src=hero;$('#hp').style.display='block';$('#hpp').hidden=true}else{$('#hpp').textContent='메인 사진을 준비하고 있어요'}
