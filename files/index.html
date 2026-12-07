@@ -255,7 +255,7 @@ $('#wk').innerHTML=h})();
 /* 갤러리: photos/01.webp, 02.webp ... 개수 자동 계산 */
 let ph=[],ix=0;
 const probe=u=>new Promise(r=>{const m=new Image();m.onload=()=>r(1);m.onerror=()=>r(0);m.src=u});
-const find=async b=>{for(const x of ['webp','jpg','jpeg','png']){if(await probe(`${b}.${x}`))return `${b}.${x}`}return null};
+const find=async b=>{for(const x of ['webp','jpg','jpeg','png','JPG','JPEG','']){const u=x?`${b}.${x}`:b;if(await probe(u))return u}return null};
 function show(){const u=ph[ix],t=`${ix+1} / ${ph.length}`;
  $('#gi').src=u;$('#li').src=u;$('.pol').style.rotate=(ix%2?1.2:-1.2)+'deg';$('#ct').textContent=t;$('#lc').textContent=t;
  const nx=new Image();nx.src=ph[(ix+1)%ph.length]}
