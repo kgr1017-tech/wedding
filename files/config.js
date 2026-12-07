@@ -1,0 +1,32 @@
+// ★ 여기만 고치면 청첩장 내용이 바뀝니다. 따옴표(")는 지우지 마세요.
+window.CFG = {
+  // Supabase 연결 정보 (가이드 3단계에서 복사해 붙여넣기). 비워두면 샘플 연락처로 동작합니다.
+  SUPABASE_URL: "https://dfywseeovbjtgfaporur.supabase.co",
+  SUPABASE_KEY: "",   // 반드시 anon(또는 publishable) 키만! service_role/secret 키 금지
+KAKAO_KEY: aec8707d1f32e67756f31fc8a674c215
+
+  groom: "엄익호", bride: "김규리",
+  groomParents: "엄진섭 · 고춘자", brideParents: "김주언 · 김혜경",
+  date: [2027, 5, 15], time: "오전 11시 20분",
+  venue: "로얄파크 컨벤션", hall: "1층 파크홀",
+  addr: "서울특별시 용산구 이태원로 29",
+  music: "",          // 예: "music/bgm.mp3" (비어 있으면 음악 버튼이 숨겨집니다)
+
+  // 오시는 길 (예식장 확인 후 수정)
+  transit: [
+    ["지하철", "가까운 역 안내를 입력해 주세요"],
+    ["버스", "버스 노선 안내를 입력해 주세요"],
+    ["자가용", "내비게이션에 '로얄파크 컨벤션' 검색"],
+    ["주차", "주차 안내를 입력해 주세요"]
+  ],
+
+  // Supabase를 연결하기 전에 보이는 샘플(가짜) 정보
+  people: [
+    { side: "groom", role: "신랑", name: "엄익호", phone: "010-0000-0000", bank: "국민은행", account: "000000-00-000000", holder: "엄익호" },
+    { side: "groom", role: "신랑 아버지", name: "엄진섭", phone: "010-0000-0001", bank: "", account: "", holder: "" },
+    { side: "groom", role: "신랑 어머니", name: "고춘자", phone: "010-0000-0002", bank: "", account: "", holder: "" },
+    { side: "bride", role: "신부", name: "김규리", phone: "010-0000-0003", bank: "신한은행", account: "000-000-000000", holder: "김규리" },
+    { side: "bride", role: "신부 아버지", name: "김주언", phone: "010-0000-0004", bank: "", account: "", holder: "" },
+    { side: "bride", role: "신부 어머니", name: "김혜경", phone: "010-0000-0005", bank: "", account: "", holder: "" }
+  ]
+};
