@@ -85,7 +85,7 @@ footer{padding:48px 24px 90px;color:#8a947a;font-size:14px}
 .ez>*{position:absolute;display:block}
 .eb{inset:0;background:#e1decb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' seed='3' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fffbee' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='45' elevation='72'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E");background-blend-mode:multiply;box-shadow:0 16px 30px rgba(60,60,30,.25)}
 .cd{left:6%;right:6%;top:9%;height:80%;z-index:2;transition:transform .9s cubic-bezier(.3,.7,.3,1)}
-.cbg{position:absolute;inset:0;background:#fffdf1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' seed='3' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23fffbee' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='45' elevation='72'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E");background-blend-mode:multiply;filter:url(#rough);box-shadow:0 1px 6px rgba(60,60,30,.3)}
+.cbg{position:absolute;inset:0;background:#fffdf3;filter:url(#rough);box-shadow:0 1px 6px rgba(60,60,30,.3)}
 .cc{position:absolute;inset:0;text-align:center;padding-top:1.2em;line-height:1.5;color:#2f3327}
 .cc>span{display:block}.cc .a{font-size:.8em;color:#6c7560}
 .cc .b{font:500 2em/1.25 'Noto Sans KR',sans-serif;margin:.4em 0;letter-spacing:.04em}
@@ -124,6 +124,15 @@ footer{padding:48px 24px 90px;color:#8a947a;font-size:14px}
   </span></button>
   <p class="eh">봉투를 눌러 열어보세요</p>
 </div>
+<script>
+(function(){var e=document.getElementById('env'),b=document.getElementById('eb');if(!e||!b)return;
+document.body.style.overflow='hidden';
+function end(){e.remove();document.body.style.overflow='';window.scrollTo(0,0)}
+b.addEventListener('click',function(){
+ if(e.classList.contains('open')||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return end();
+ e.classList.add('open');setTimeout(function(){e.classList.add('done')},2500);setTimeout(end,3200)});
+})();
+</script>
 <noscript><style>#env{display:none}</style></noscript>
 <main>
 <section class="hero">
@@ -196,6 +205,7 @@ footer{padding:48px 24px 90px;color:#8a947a;font-size:14px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
+if(!window.CFG){const t=document.getElementById('et');if(t)t.textContent='config.js 파일에 오류가 있어요 (쉼표·따옴표를 확인해 주세요)';throw new Error('config.js 오류')}
 const C=window.CFG,$=s=>document.querySelector(s);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const [Y,M,D]=C.date, DOW='일월화수목금토';
@@ -269,7 +279,7 @@ swipe($('#vw'));swipe($('#lb'));
 addEventListener('keydown',e=>{if(!ph.length)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);if(e.key==='Escape')$('#lb').classList.remove('on')});
 
 /* 연락처·계좌 */
-const sb=C.SUPABASE_URL&&C.SUPABASE_KEY?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY):null;
+const sb=C.SUPABASE_URL&&C.SUPABASE_KEY&&window.supabase?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY):null;
 (async()=>{
  let ppl=C.people;
  if(sb){try{const{data,error}=await sb.from('people').select('*').order('sort');if(!error&&data&&data.length)ppl=data}catch(e){}}
@@ -285,13 +295,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)
 $('#sh').onclick=async()=>{const d={title:document.title,text:'엄익호 ♡ 김규리 결혼합니다',url:location.href.split('#')[0]};
  if(navigator.share){try{await navigator.share(d)}catch(e){}}else copy(d.url)};
 
-/* 봉투 열기 인트로 */
-(function(){const e=$('#env'),r=matchMedia('(prefers-reduced-motion:reduce)').matches;
-$('#et').textContent=C.groom+' ♡ '+C.bride;$('#cn').textContent=C.groom+' ♡ '+C.bride;
-$('#fv').innerHTML=E(C.venue)+'<br>'+E(C.hall);$('#fd').innerHTML=`${Y}. ${M}. ${D} (${dow})<br>${E(C.time)}`;
-document.body.style.overflow='hidden';
-const end=()=>{e.remove();document.body.style.overflow='';scrollTo(0,0)};
-$('#eb').onclick=()=>{if(r||e.classList.contains('open'))return end();e.classList.add('open');setTimeout(()=>e.classList.add('done'),2500);setTimeout(end,3200)}})();
+/* 봉투 안 글자 채우기 (봉투 열기 동작은 위쪽 별도 스크립트) */
+(function(){$('#et').textContent=C.groom+' ♡ '+C.bride;$('#cn').textContent=C.groom+' ♡ '+C.bride;
+$('#fv').innerHTML=E(C.venue)+'<br>'+E(C.hall);$('#fd').innerHTML=`${Y}. ${M}. ${D} (${dow})<br>${E(C.time)}`})();
 
 /* 배경음악: 기본 OFF, 첫 방문 시 5초 안내 */
 if(C.music){const a=$('#au'),m=$('#mu');a.src=C.music;m.style.display='block';
