@@ -31,6 +31,7 @@ KAKAO_KEY: "aec8707d1f32e67756f31fc8a674c215",
     ["주차", "주차 안내를 입력해 주세요"]
   ],
 
+  // 계좌 안내: 신랑·신부 및 양가 부모님 모두 bank / account / holder에 입력하면 표시됩니다.
   // Supabase를 연결하기 전에 보이는 샘플(가짜) 정보
   people: [
     { side: "groom", role: "신랑", name: "엄익호", phone: "010-0000-0000", bank: "국민은행", account: "000000-00-000000", holder: "엄익호" },
