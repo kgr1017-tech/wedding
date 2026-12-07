@@ -433,6 +433,98 @@ main > section:not(.hero)::before {
   .letter-polaroid { transition:none; }
 }
 
+
+/* ===== 2026-12-07 추가 수정: 핑크 폴라로이드와 간격 ===== */
+/* 새 핑크 폴라로이드 프레임: 원본 비율 유지 */
+.pf2 {
+  width: 86% !important;
+  max-width: 340px !important;
+  aspect-ratio: 736 / 981 !important;
+  margin: 0 auto !important;
+  filter: drop-shadow(0 5px 10px rgba(70,55,65,.13)) !important;
+}
+.pf2 .win {
+  position: absolute !important;
+  left: 19.84% !important;
+  top: 15.70% !important;
+  width: 61.68% !important;
+  height: 61.26% !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  background: #fff !important;
+}
+.pf2 .win img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  border-radius: 0 !important;
+}
+.pf2 .win #hpp { display: none !important; }
+.pf2::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: url("img/pink-polaroid-frame.png") center / 100% 100% no-repeat !important;
+  pointer-events: none !important;
+}
+
+/* 이름·예식장 정보와 첫 번째 핑크 단추 사이의 여백 축소 */
+.hero { padding-bottom: 10px !important; }
+.hero > .n {
+  margin-top: 5px !important;
+  padding-top: 0 !important;
+  line-height: 1.35 !important;
+}
+.hero > .dt {
+  margin-top: 4px !important;
+  padding-bottom: 0 !important;
+  line-height: 1.45 !important;
+}
+main > section:nth-of-type(2) {
+  padding-top: 42px !important;
+}
+main > section:nth-of-type(2)::before { top: 0 !important; }
+
+/* 구분선: 연두색 선은 아래, 핑크 단추는 위에 별도 레이어로 */
+main > section:not(.hero)::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 17px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(300px, 100%) !important;
+  height: 1px !important;
+  background: rgba(191,203,156,.82) !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+main > section:not(.hero)::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 30px !important;
+  height: 30px !important;
+  background: url("img/heart-divider.png") center / contain no-repeat !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+}
+
+/* '초대합니다' 본문 줄간격과 문단 사이 간격 축소 */
+.poem {
+  line-height: 1.72 !important;
+}
+.poem br + br { display: none !important; }
+
+@media (max-width: 360px) {
+  .pf2 { width: 88% !important; }
+}
+
 </style>
 </head>
 <body>
