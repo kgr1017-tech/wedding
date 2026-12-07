@@ -3,7 +3,7 @@ window.CFG = {
   // Supabase 연결 정보 (가이드 3단계에서 복사해 붙여넣기). 비워두면 샘플 연락처로 동작합니다.
   SUPABASE_URL: "https://dfywseeovbjtgfaporur.supabase.co",
   SUPABASE_KEY: "",   // 반드시 anon(또는 publishable) 키만! service_role/secret 키 금지
-FONT: "Gowun Dodum",
+FONT: "GoyangIlsan",
 TITLE_FONT: "",
 KAKAO_KEY: "aec8707d1f32e67756f31fc8a674c215",
 
@@ -14,10 +14,12 @@ KAKAO_KEY: "aec8707d1f32e67756f31fc8a674c215",
   addr: "서울특별시 용산구 이태원로 29",
   music: "",          // 예: "music/bgm.mp3" (비어 있으면 음악 버튼이 숨겨집니다)
 
-  // 예식장 정보 (옆으로 넘겨보는 3장짜리 안내 카드). ["제목", "내용"] 형식, 줄바꿈은 \n
+  // 예식장 정보. 실제 위치와 운영 정보를 확인한 뒤 내용을 채워 주세요.
   venueInfo: [
     ["주차 안내", "주차 가능 여부와 안내를 입력해 주세요.\n(예: 예식장 지하주차장 2시간 무료)"],
     ["식사 안내", "식사 장소와 시간을 입력해 주세요.\n(예: 예식 후 1층 연회장)"],
+    ["ATM 안내", "ATM 위치를 입력해 주세요."],
+    ["신부 대기실", "신부 대기실 위치를 입력해 주세요."],
     ["화환 안내", "화환 안내 문구를 입력해 주세요.\n(예: 화환은 정중히 사양합니다)"]
   ],
 
