@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>청첩장 내용 편집기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#33382b;font:15px/1.6 'Malgun Gothic',system-ui,sans-serif}
+.w{max-width:720px;margin:auto;padding:20px 16px 80px}h1{font-size:22px;margin:6px 0 4px}h2{font-size:17px;margin:0 0 12px;color:#5f7340}
+.hint{background:#fff;border:1px solid #dfe5cc;border-radius:14px;padding:12px 16px;font-size:14px}
+.card{background:#fff;border:1px solid #dfe5cc;border-radius:16px;padding:18px 16px;margin:16px 0}
+label{display:block;font-size:13px;color:#6c7560;margin:10px 0 3px}
+input,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid #cfd6bd;border-radius:10px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.item{border:1px dashed #cfd6bd;border-radius:12px;padding:10px 12px;margin:10px 0;position:relative}
+button{font:inherit;border:1px solid #bfcb9c;background:#bfcb9c;color:#2f3a1f;border-radius:99px;padding:7px 18px;cursor:pointer}
+button.s{background:#fff}button.x{position:absolute;right:8px;top:8px;padding:2px 10px;font-size:12px;background:#fff}
+.bar{position:sticky;bottom:0;background:#f4f3ec;padding:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+#out{min-height:220px;font:12px/1.5 Consolas,monospace;background:#fbfbf6}
+small{color:#8a947a}details summary{cursor:pointer;color:#5f7340}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>청첩장 내용 편집기</h1>
+<div class="hint"><b>사용법</b> ① 아래에서 내용을 고칩니다 → ② 맨 아래 <b>[복사하기]</b> → ③ GitHub의 <b>config.js</b>를 열어 연필(Edit) → 전체 지우고 붙여넣기 → <b>Commit</b>. 1분 뒤 청첩장에 반영돼요.<br><small>이 화면은 저장되지 않아요. 고친 뒤 꼭 ②③을 해야 반영됩니다.</small></div>
+<div id="app"></div>
+<div class="card"><h2>완성된 config.js</h2><textarea id="out" readonly></textarea></div>
+<div class="bar"><button id="cp">복사하기</button><button class="s" id="dl">config.js 파일로 받기</button><span id="msg"></span></div>
+</div>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S=JSON.parse(JSON.stringify(window.CFG||{}));
+const T=n=>Array.from({length:n},()=>'');
+S.date=S.date||[2027,5,15];S.time=S.time||'오전 11시 20분';
+S.interview=S.interview||[["서로의 첫인상은 어땠나요?",["",""]],["서로의 어떤 점이 좋았나요?",["",""]],["결혼을 결심한 순간은 언제였나요?",["",""]],["서로에게 한마디",["",""]]];
+S.venueInfo=S.venueInfo||[];S.transit=S.transit||[];S.people=S.people||[];
+function set(o,p,v){const k=p.split('.');let t=o;for(let i=0;i<k.length-1;i++)t=t[k[i]];t[k[k.length-1]]=v}
+const tIn=t=>{const m=String(t).match(/(오전|오후)?\s*(\d{1,2})\s*시\s*(?:(\d{1,2})\s*분)?/);if(!m)return'12:00';let h=+m[2];if(m[1]==='오후'&&h<12)h+=12;if(m[1]==='오전'&&h===12)h=0;return String(h).padStart(2,'0')+':'+String(+(m[3]||0)).padStart(2,'0')};
+const tOut=v=>{const[h,m]=v.split(':').map(Number);const ap=h<12?'오전':'오후';const hh=h%12===0?12:h%12;return `${ap} ${hh}시${m?` ${m}분`:''}`};
+const f=(l,p,v,tag='input',x='')=>`<label>${l}</label><${tag} data-p="${p}" ${tag==='input'?`value="${E(v)}"`:''} ${x}>${tag==='textarea'?E(v):''}${tag==='textarea'?'</textarea>':''}`;
+function render(){
+ const g=S, d=g.date;
+ let h=`<div class="card"><h2>기본 정보</h2><div class="row">${f('신랑 이름','groom',g.groom)}${f('신부 이름','bride',g.bride)}${f('신랑측 부모님','groomParents',g.groomParents)}${f('신부측 부모님','brideParents',g.brideParents)}</div>
+ <div class="row"><div><label>예식 날짜</label><input type="date" data-k="date" value="${d[0]}-${String(d[1]).padStart(2,'0')}-${String(d[2]).padStart(2,'0')}"></div><div><label>예식 시간</label><input type="time" data-k="time" value="${tIn(g.time)}"></div></div>
+ <div class="row">${f('예식장 이름','venue',g.venue)}${f('홀 이름','hall',g.hall)}</div>${f('주소','addr',g.addr)}</div>
+ <div class="card"><h2>신랑·신부 소개</h2>${f('신랑 소개','groomIntro',g.groomIntro||'','textarea')}${f('신부 소개','brideIntro',g.brideIntro||'','textarea')}</div>
+ <div class="card"><h2>인터뷰</h2>${g.interview.map((q,i)=>`<div class="item"><button class="x s" data-del="interview.${i}">삭제</button>${f('질문',`interview.${i}.0`,q[0])}<div class="row">${f('신랑 답변',`interview.${i}.1.0`,(q[1]||[])[0]||'','textarea')}${f('신부 답변',`interview.${i}.1.1`,(q[1]||[])[1]||'','textarea')}</div></div>`).join('')}<button class="s" data-add="interview">+ 질문 추가</button></div>`;
+ const pair=(k,title,a,b)=>`<div class="card"><h2>${title}</h2>${g[k].map((r,i)=>`<div class="item"><button class="x s" data-del="${k}.${i}">삭제</button>${f(a,`${k}.${i}.0`,r[0])}${f(b,`${k}.${i}.1`,r[1],'textarea')}</div>`).join('')}<button class="s" data-add="${k}">+ 항목 추가</button></div>`;
+ h+=pair('venueInfo','예식장 정보 (주차·식사·화환 등)','제목','내용')+pair('transit','오시는 길 (지하철·버스 등)','제목','내용');
+ h+=`<div class="card"><h2>연락처 · 계좌</h2>${g.people.map((p,i)=>`<div class="item"><button class="x s" data-del="people.${i}">삭제</button><div class="row"><div><label>구분</label><select data-p="people.${i}.side" style="width:100%;padding:8px;border-radius:10px;border:1px solid #cfd6bd"><option value="groom" ${p.side==='groom'?'selected':''}>신랑측</option><option value="bride" ${p.side==='bride'?'selected':''}>신부측</option></select></div>${f('관계 (예: 신랑 아버지)',`people.${i}.role`,p.role)}${f('이름',`people.${i}.name`,p.name)}${f('전화번호',`people.${i}.phone`,p.phone)}${f('은행',`people.${i}.bank`,p.bank)}${f('계좌번호',`people.${i}.account`,p.account)}${f('예금주',`people.${i}.holder`,p.holder)}</div></div>`).join('')}<button class="s" data-add="people">+ 사람 추가</button></div>
+ <div class="card"><details><summary>고급 설정 (몰라도 괜찮아요)</summary>${f('글꼴 이름 (구글 폰트)','FONT',g.FONT||'')}${f('제목 글꼴','TITLE_FONT',g.TITLE_FONT||'')}${f('카카오맵 JavaScript 키','KAKAO_KEY',g.KAKAO_KEY||'')}${f('Supabase 주소','SUPABASE_URL',g.SUPABASE_URL||'')}${f('Supabase 키 (publishable/anon만! secret 금지)','SUPABASE_KEY',g.SUPABASE_KEY||'')}${f('배경음악 파일 (예: music/bgm.mp3)','music',g.music||'')}</details></div>`;
+ $('#app').innerHTML=h;gen();
+}
+function gen(){
+ const o={SUPABASE_URL:S.SUPABASE_URL||'',SUPABASE_KEY:S.SUPABASE_KEY||'',FONT:S.FONT||'',TITLE_FONT:S.TITLE_FONT||'',KAKAO_KEY:S.KAKAO_KEY||'',
+ groom:S.groom,bride:S.bride,groomParents:S.groomParents,brideParents:S.brideParents,date:S.date,time:S.time,venue:S.venue,hall:S.hall,addr:S.addr,music:S.music||'',
+ groomIntro:S.groomIntro||'',brideIntro:S.brideIntro||'',interview:S.interview,venueInfo:S.venueInfo,transit:S.transit,people:S.people};
+ for(const k in S)if(!(k in o))o[k]=S[k];
+ $('#out').value='// 청첩장 내용 편집기로 만든 파일입니다. (직접 고쳐도 돼요)\nwindow.CFG = '+JSON.stringify(o,null,2)+';\n';
+}
+$('#app').addEventListener('input',e=>{const t=e.target;if(t.dataset.p){set(S,t.dataset.p,t.value);gen()}
+ if(t.dataset.k==='date'&&t.value){S.date=t.value.split('-').map(Number);gen()}
+ if(t.dataset.k==='time'&&t.value){S.time=tOut(t.value);gen()}});
+$('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del){const k=b.dataset.del.split('.');S[k[0]].splice(+k[1],1);render()}
+ if(b.dataset.add){const k=b.dataset.add;S[k].push(k==='interview'?["",["",""]]:k==='people'?{side:'groom',role:'',name:'',phone:'',bank:'',account:'',holder:''}:["",""]);render()}});
+$('#cp').onclick=async()=>{const t=$('#out');t.select();try{await navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}$('#msg').textContent='복사됐어요! 이제 GitHub config.js에 붙여넣기';setTimeout(()=>$('#msg').textContent='',4000)};
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#out').value],{type:'text/javascript'}));a.download='config.js';a.click()};
+render();
+</script>
+</body>
+</html>
